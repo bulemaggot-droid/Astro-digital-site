@@ -240,5 +240,115 @@
       if (recordingURL) URL.revokeObjectURL(recordingURL);
     });
   </script>
+  <!-- ASTRO DIGITAL AUTO-TUNE STUDIO -->
+<section id="astroTune">
+  <h2>🎙️ ASTRO AUTO-TUNE</h2>
+  <p>YOUR VOCAL SOUND ENGINE</p>
+
+  <div class="astro-box">
+    <h3>Recording Mode</h3>
+    <button onclick="astroMode('live')">LIVE TUNE</button>
+    <button onclick="astroMode('studio')">STUDIO TUNE</button>
+    <p id="astroStatus">Choose your recording mode.</p>
+  </div>
+
+  <div class="astro-box">
+    <h3>Vocal Presets</h3>
+    <select id="astroPreset" onchange="astroPresetChange()">
+      <option>Natural Tune</option>
+      <option>Hard Tune</option>
+      <option>Rap Tune</option>
+      <option>Trap Tune</option>
+      <option>R&B Tune</option>
+      <option>Pop Tune</option>
+      <option>Robot Voice</option>
+      <option>Smooth Vocal</option>
+    </select>
+    <p id="presetStatus">Natural Tune selected</p>
+  </div>
+
+  <div class="astro-box">
+    <h3>Musical Key</h3>
+    <select id="astroKey">
+      <option>Auto Detect</option>
+      <option>C</option><option>C#</option>
+      <option>D</option><option>D#</option>
+      <option>E</option><option>F</option>
+      <option>F#</option><option>G</option>
+      <option>G#</option><option>A</option>
+      <option>A#</option><option>B</option>
+    </select>
+
+    <select id="astroScale">
+      <option>Major</option>
+      <option>Minor</option>
+    </select>
+    <p>Automatic detection will be added in the next stage.</p>
+  </div>
+
+  <div class="astro-box">
+    <h3>Custom Tuning</h3>
+    <label>Correction Strength</label>
+    <input type="range" min="0" max="100" value="70"
+      oninput="document.getElementById('astroStrength').textContent=this.value+'%'">
+    <p id="astroStrength">70%</p>
+
+    <label>Tuning Speed</label>
+    <input type="range" min="0" max="100" value="50"
+      oninput="document.getElementById('astroSpeed').textContent=this.value+'%'">
+    <p id="astroSpeed">50%</p>
+  </div>
+
+  <div class="astro-box">
+    <h3>Beat Analysis</h3>
+    <input type="file" id="astroBeat" accept="audio/*">
+    <p id="beatStatus">Choose a beat for future key analysis.</p>
+  </div>
+</section>
+
+<style>
+#astroTune {
+  background: linear-gradient(145deg,#100c20,#251044);
+  color: white;
+  padding: 18px;
+  border-radius: 18px;
+  margin: 20px 0;
+  font-family: Arial,sans-serif;
+}
+#astroTune h2 {color:#c69aff;text-align:center;}
+#astroTune > p {text-align:center;color:#b9a4d5;}
+.astro-box {
+  background:#211735;
+  border:1px solid #69469b;
+  border-radius:13px;
+  padding:14px;
+  margin:13px 0;
+}
+#astroTune button {
+  background:#813ed1;color:white;border:0;
+  padding:12px;border-radius:9px;margin:4px;
+}
+#astroTune select,#astroTune input {
+  width:100%;padding:11px;margin:7px 0;
+  border-radius:8px;box-sizing:border-box;
+}
+#astroTune label {display:block;margin-top:10px;}
+</style>
+
+<script>
+function astroMode(mode) {
+  document.getElementById("astroStatus").textContent =
+    mode === "live"
+    ? "LIVE mode selected."
+    : "STUDIO mode selected.";
+}
+
+function astroPresetChange() {
+  const preset = document.getElementById("astroPreset").value;
+  document.getElementById("presetStatus").textContent =
+    preset + " selected.";
+}
+</script>
+<!-- END ASTRO AUTO-TUNE -->
 </body>
 </html>
