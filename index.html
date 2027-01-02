@@ -99,6 +99,29 @@
       Download Recording
     </button>
   </main>
+  <section class="studio" id="effects">
+  <h2>ASTRO EFFECTS</h2>
+  <p>Shape your vocal sound</p>
+
+  <label for="reverbPreset">REVERB PRESET</label>
+  <select id="reverbPreset">
+    <option value="room">Studio Room</option>
+    <option value="hall">Big Hall</option>
+    <option value="plate">Bright Plate</option>
+  </select>
+
+  <label for="reverbMix">WET / DRY</label>
+  <input
+    type="range"
+    id="reverbMix"
+    min="0"
+    max="100"
+    value="30"
+  >
+
+  <p id="reverbValue">Reverb: 30%</p>
+  <p id="reverbStatus">Reverb ready</p>
+  </section>
 
   <footer>Made with ❤️ by ASTRO DIGITAL</footer>
 
