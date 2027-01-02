@@ -165,7 +165,40 @@ micSource = audioContext.createMediaStreamSource(stream);
 
 effectsOutput = audioContext.createMediaStreamDestination();
 
-micSource.connect(effectsOutput);
+// ASTRO DIGITAL REAL REVERB
+
+reverbNode = audioContext.createConvolver();
+
+const reverbLength = 2.5;
+const impulse = audioContext.createBuffer(
+  2,
+  audioContext.sampleRate * reverbLength,
+  audioContext.sampleRate
+);
+
+for (let channel = 0; channel < 2; channel++) {
+  const data = impulse.getChannelData(channel);
+
+  for (let i = 0; i < data.length; i++) {
+    data[i] = (Math.random() * 2 - 1) *
+      Math.pow(1 - i / data.length, 2.8);
+  }
+}
+
+reverbNode.buffer = impulse;
+
+dryGain = audioContext.createGain();
+wetGain = audioContext.createGain();
+
+dryGain.gain.value = 0.8;
+wetGain.gain.value = 0.3;
+
+micSource.connect(dryGain);
+dryGain.connect(effectsOutput);
+
+micSource.connect(reverbNode);
+reverbNode.connect(wetGain);
+wetGain.connect(effectsOutput); 
 
         chunks = [];
         const types = [
