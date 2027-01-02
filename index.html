@@ -109,6 +109,9 @@
     let timerInterval;
     let seconds = 0;
     let recordingURL;
+    let audioContext;
+    let micSource;
+    let effectsOutput;
 
     const start = document.getElementById("start");
     const stop = document.getElementById("stop");
@@ -154,6 +157,15 @@
             autoGainControl: true
           }
         });
+        audioContext = new AudioContext();
+
+await audioContext.resume();
+
+micSource = audioContext.createMediaStreamSource(stream);
+
+effectsOutput = audioContext.createMediaStreamDestination();
+
+micSource.connect(effectsOutput);
 
         chunks = [];
         const types = [
@@ -164,7 +176,7 @@
         const supported = types.find(type => MediaRecorder.isTypeSupported(type));
 
         recorder = new MediaRecorder(
-          stream,
+          effectsOutput.stream, 
           supported ? { mimeType: supported } : {}
         );
 
