@@ -75,10 +75,16 @@
   </style>
 </head>
 <body>
-  <h1>ASTRO DIGITAL</h1>
+  <h1 id="top">ASTRO DIGITAL</h1>
   <p>YOUR CREATIVE MUSIC SPACE</p>
-
-  <main class="studio">
+<nav class="astro-nav">
+  <a href="#top">HOME</a>
+  <a href="#record">RECORD</a>
+  <a href="#astroTune">AUTOTUNE</a>
+  <a href="#effects">EFFECTS</a>
+  <a href="#projects">PROJECTS</a>
+</nav>
+  <main class="studio" id="record"> 
     <h2>ASTRO VOCAL STUDIO</h2>
     <div class="mic" aria-hidden="true">🎙️</div>
 
@@ -333,6 +339,31 @@
   border-radius:8px;box-sizing:border-box;
 }
 #astroTune label {display:block;margin-top:10px;}
+.astro-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto;
+  padding: 12px;
+  background: #211735;
+  border: 1px solid #69469b;
+  border-radius: 15px;
+}
+
+.astro-nav a {
+  color: white;
+  background: #813ded;
+  padding: 12px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.astro-nav a:active {
+  background: #b18aff;
+}
 </style>
 
 <script>
