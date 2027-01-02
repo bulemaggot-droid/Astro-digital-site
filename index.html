@@ -134,14 +134,59 @@
     let recordingURL;
     let audioContext;
     let micSource;
-    let effectsOutput;
-
+    let effectsOutput; 
+    let reverbNode;
+    let dryGain;
+    let wetGain;
+    
     const start = document.getElementById("start");
     const stop = document.getElementById("stop");
     const status = document.getElementById("status");
     const timer = document.getElementById("timer");
     const player = document.getElementById("player");
     const download = document.getElementById("download");
+    const reverbPreset = document.getElementById("reverbPreset");
+    const reverbMix = document.getElementById("reverbMix");
+    const reverbValue = document.getElementById("reverbValue");
+    const reverbStatus = document.getElementById("reverbStatus");
+    function setReverbMix(value) {
+  const mix = Number(value) / 100;
+
+  if (wetGain && dryGain) {
+    wetGain.gain.setTargetAtTime(
+      mix,
+      audioContext.currentTime,
+      0.05
+    );
+
+    dryGain.gain.setTargetAtTime(
+      1 - mix,
+      audioContext.currentTime,
+      0.05
+    );
+  }
+
+  reverbValue.textContent = "Reverb: " + value + "%";
+}
+
+reverbMix.addEventListener("input", () => {
+  setReverbMix(reverbMix.value);
+});
+
+reverbPreset.addEventListener("change", () => {
+  const presets = {
+    room: 20,
+    hall: 50,
+    plate: 35
+  };
+
+  reverbMix.value = presets[reverbPreset.value];
+  setReverbMix(reverbMix.value);
+
+  reverbStatus.textContent =
+    reverbPreset.options[reverbPreset.selectedIndex].text +
+    " selected";
+});
 
     function showTime() {
       const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
